@@ -16,7 +16,7 @@ For a square matrix $A \in [-1, 1]^{n \times n}$, its combinatorial discrepancy 
 
 $$\mathrm{disc}(A) := \min_{x \in \{-1, 1\}^n} \|Ax\|_\infty = \min_{x \in \{-1, 1\}^n} \max_{1 \le i \le n} \left|\sum_{j=1}^n a_{ij} x_j\right|.$$
 
-Constant `10c` in [`teorth/optimizationproblems`](https://teorth.github.io/optimizationproblems/constants/10c.html) is the least constant $C_{10c}$ such that $\mathrm{disc}(A) \le C_{10c}\sqrt{n}$ for all $n \ge 1$ and all $A \in [-1, 1]^{n \times n}$. Prior all-$n$ upper bounds include $5.32$ (Spencer 1985), $5.199$ (Belshaw 2013), $3.999112$ (Reis–Song 2026, asymptotic constant $\sqrt{3\,\mathrm{arsinh}\,10} \approx 2.999111$), and the candidate bound $2.899^*$ (Iqbal 2026).
+Constant `10c` in [`teorth/optimizationproblems`](https://teorth.github.io/optimizationproblems/constants/10c.html) is the least constant $C_{10c}$ such that $\mathrm{disc}(A) \le C_{10c}\sqrt{n}$ for all $n \ge 1$ and all $A \in [-1, 1]^{n \times n}$. Prior all-$n$ upper bounds include $5.32$ (Spencer 1985), $5.199$ (Belshaw 2013), $3.999112$ (Reis–Song 2026, asymptotic constant $\sqrt{3\,\mathrm{arsinh}\,10} \approx 2.999111$), and the candidate bound $2.899^*$ (Iqbal 2026). This formalization adopts the general concave polynomial coordinate-barrier and rational-Gaussian row-potential paradigm while independently developing (with zero shared code) a degree-12 concave barrier, a 14-term $C^2$ cubic-glued rational-Gaussian row potential, a 10-macro / 145-subinterval Hermite cover, a cleared-polynomial analytic tail, and a self-contained all-$n$ Lean 4.36.0 proof yielding $C_{10c} \le 1157/400 = 2.8925$.
 
 ## Proof Architecture
 
@@ -54,8 +54,8 @@ Prepared with AI assistance.
 
 ---
 
-## License & Text/Data Mining Notice
+## License
 
 This work is licensed under [CC-BY-NC-SA-4.0](../LICENSE) (Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International).
 
-**TDM Notice:** Pursuant to Article 4(3) of Directive (EU) 2019/790, all rights for text and data mining (TDM) are reserved.
+The contents of this repository may not be used to train or fine-tune any artificial intelligence or machine learning model without prior written permission.

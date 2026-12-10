@@ -15,9 +15,10 @@ project:
     barrier bounds, a C^2 cubic-glued rational-Gaussian row potential with
     Hermite second-order and cleared-polynomial tail certificates, and a
     63-chunk all-n verification with infinite tail, improving the prior
-    all-n bounds of Reis-Song (2026, 3.999112) and Iqbal (2026, 2.899*). All
-    steps are proved in Lean 4.36.0 using only standard axioms
-    [propext, Classical.choice, Quot.sound] without native_decide.
+    all-n bounds of Reis-Song (2026, 3.999112) and the candidate bound of
+    Iqbal (2026, 2.899*). All steps are proved in Lean 4.36.0 using only
+    standard axioms [propext, Classical.choice, Quot.sound] without
+    native_decide.
   authors:
     - "G. Du"
   license: "CC-BY-NC-SA-4.0"
@@ -42,8 +43,13 @@ sources:
     relationship: "other"
     author_endorsement: "participated"
     note: >-
-      Original degree-12 barrier, rational-Gaussian row potential, Hermite
-      second-order cover, and all-n certificate establishing
+      Builds on the concave polynomial coordinate-barrier and rational-Gaussian
+      row-potential framework of Iqbal (2026) via an independent construction
+      (zero shared code): a degree-12 concave coordinate barrier with exact
+      Bernstein certificates, a 14-term rational-Gaussian row potential glued
+      C^2-smoothly to a cubic inverse barrier, a 10-macro 145-subinterval
+      Hermite second-order cover, a cleared-polynomial analytic tail, and a
+      self-contained all-n Lean 4.36.0 unconditional proof establishing
       C_10c <= 1157 / 400 = 2.8925 for every n >= 1. Checked against
       teorth/optimizationproblems constants/10c.md (December 2026); novelty
       relative to unpublished manuscripts outside indexed repositories is not
@@ -108,11 +114,20 @@ sources:
     id: "https://github.com/abdulrahimiqbal/rsi-library/tree/a6c6314165d236022f6c29ab24ec3d36d00d6dbc/examples/spencer_c10c"
     type: "other"
     location: "https://github.com/abdulrahimiqbal/rsi-library/tree/a6c6314165d236022f6c29ab24ec3d36d00d6dbc/examples/spencer_c10c"
-    relationship: "background"
+    relationship: "other"
     author_endorsement: "not-contacted"
     note: >-
       Prior starred all-n candidate bound 2.899* [Iqb2026e] on
-      teorth/optimizationproblems constant 10c.
+      teorth/optimizationproblems constant 10c. This formalization builds
+      conceptually on the concave polynomial coordinate-barrier and
+      rational-Gaussian row-potential paradigm introduced there, while
+      independently developing from scratch (zero shared code) the deterministic
+      Sherman-Morrison tangent-Hessian and Karamata rounding framework, a new
+      degree-12 concave barrier with exact Bernstein certificates, a 14-term C^2
+      cubic-glued rational-Gaussian row potential, a 10-macro 145-subinterval
+      Hermite cover, a cleared-polynomial analytic tail, and a self-contained
+      all-n Lean 4.36.0 unconditional proof establishing the strictly stronger
+      new theorem C_10c <= 1157 / 400 = 2.8925.
 
 status:
   scope: >-
@@ -138,6 +153,10 @@ status:
 automation:
   methods:
     - method: "agent"
+      prompting_notes: >-
+        AI assistants developed and revised the formal statements and proofs
+        under the author's direction and used compiler diagnostics to repair
+        mismatches.
 
 related_formalizations: []
 
@@ -151,10 +170,11 @@ fidelity:
     exact value of C_10c.
 
 review:
-  status: "agent-reviewed"
+  status: "unreviewed"
   notes: >-
-    Statement definitions and axioms audited against the source; mechanically
-    verified with Lean 4.36.0, lake comparator, con-ron, and nanoda_bin.
+    Machine-checked by Lean 4.36.0 and independent kernels as part of
+    producing the work. No independent human or third-party referee report
+    accompanies this formalization.
 
 alignment:
   namespace: "C10c"
@@ -193,8 +213,3 @@ alignment:
         monotone boxes on [x1, 7/4] (Spencer.RowPotentialBounds), 10-macro
         145-subinterval Hermite cover on [x1, 4] (Spencer.RowPotentialDefect),
         and cleared-polynomial analytic tail on [4, inf).
-
-acknowledgements: >-
-  Built on Lean 4.36.0 and Mathlib v4.36.0. Builds upon the discrepancy theory
-  literature of Spencer (1985), Lovett and Meka (2015), Pesenti and Vladu
-  (2022), Reis and Song (2026), and Iqbal (2026).
