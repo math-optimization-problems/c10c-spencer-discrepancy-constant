@@ -23,7 +23,7 @@ Constant `10c` in [`teorth/optimizationproblems`](https://teorth.github.io/optim
 The main theorem in `Solution.lean` imports `Spencer.MainProof` and combines five self-contained components over Mathlib:
 
 1. **Deterministic Potential-Barrier Method (`Spencer.LinearAlgebra`, `Spencer.KaramataRounding`, `Spencer.PotentialSetup`, `Spencer.TangentHessian`, `Spencer.PotentialMethod`)**:
-   - Minimizes the normalized row potential $\Phi(z) = (R(z) - 1)^{-1} \sum_{i, \pm} F((\beta \mp (Az)_i)/\sqrt{(R(z)-1)/\gamma})$ on $\{z \in [-1, 1]^n : R(z) \ge 1 + \delta,\; \|Az\|_\infty < \beta\}$.
+   - Minimizes the normalized row potential $\Phi(z) = (R(z) - 1)^{-1} \sum_{i, \pm} F((\beta \mp (Az)_i)/\sqrt{(R(z)-1)/\gamma})$ on $\{z \in [-1, 1]^n : R(z) \ge 1 + \delta,\; \|Az\|_\infty < \beta\}$. Using the certified divergence of the cubic inverse branch as the row slack tends to $0$ together with the initial bound $\Phi(0) < 1$, the search restricts to a compact sublevel set staying at a positive margin from the row boundary, ensuring that a minimizer $z^*$ exists.
    - Rules out interior-budget minimizers $R(z^*) > 1 + \delta$ via an elementary Sherman–Morrison rank-1 trace-inverse decomposition on the Hessian-rescaled tangent subspace $H'$ (avoiding spectral theory and probabilistic arguments).
    - Extracts the free row margin at $R(z^*) = 1 + \delta$ and rounds $z^*$ to a vertex $x \in \{-1, 1\}^n$ via an inductive Karamata $\ell_1$ concavity bound.
 2. **Fixed-Point & Polynomial Arithmetic (`Spencer.IntervalArith`, `Spencer.ExpArith`, `Spencer.PolyArith`, `Spencer.HermiteBound`)**:
@@ -57,5 +57,3 @@ Prepared with AI assistance.
 ## License
 
 This work is licensed under [CC-BY-NC-SA-4.0](../LICENSE) (Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International).
-
-The contents of this repository may not be used to train or fine-tune any artificial intelligence or machine learning model without prior written permission.

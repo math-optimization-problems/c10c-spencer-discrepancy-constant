@@ -26,5 +26,3 @@ Prepared with AI assistance.
 ## License
 
 This work is licensed under [CC-BY-NC-SA-4.0](LICENSE) (Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International).
-
-The contents of this repository may not be used to train or fine-tune any artificial intelligence or machine learning model without prior written permission.
